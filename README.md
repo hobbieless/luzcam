@@ -11,6 +11,7 @@ LuzCam es un proyecto educativo gratuito de Hobbieless, creado por César Gonzá
 - **macOS (preview, Apple Silicon):** [página de descarga](https://github.com/hobbieless/luzcam/releases/tag/macos-apple-silicon-0.12.5-preview)
   - macOS 12 o posterior: [DMG](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS12plus-arm64.dmg) · [ZIP portable](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS12plus-arm64.zip)
   - macOS 13 o posterior: [DMG](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS13plus-arm64.dmg) · [ZIP portable](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS13plus-arm64.zip)
+  - [Detalles de compatibilidad y pruebas de macOS](docs/MACOS.md)
   - [Notas de instalación](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/RELEASE-NOTES-MAC.md) · [sumas SHA-256](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/SHA256-Mac.txt)
 - **Información del proyecto:** [hobbieless.com/luzcam](https://hobbieless.com/luzcam/)
 
@@ -27,6 +28,8 @@ Consulta [cómo ejecutar y compilar LuzCam](docs/BUILDING.md). Para información
 El código original se distribuye bajo **GNU GPL v3.0**. Las imágenes, tipografías y dependencias mantienen sus licencias y créditos propios; consulta [LICENSE](LICENSE), [COPYRIGHT](COPYRIGHT.md) y [CREDITS](CREDITS.md).
 
 CameraSim y Canon Outside of Auto se consultaron únicamente como inspiración didáctica. LuzCam tiene una implementación, interfaz, textos y recursos propios; es un proyecto independiente y no está afiliado ni respaldado por esos referentes.
+
+La documentación de macOS detalla compatibilidad, instalación y pruebas de esta preview.
 
 ## English
 
