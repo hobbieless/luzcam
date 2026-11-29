@@ -4,12 +4,17 @@
 
 LuzCam es un proyecto educativo gratuito de Hobbieless, creado por César González. Ofrece un simulador para navegador y una aplicación de escritorio con la misma experiencia para Windows y macOS.
 
-## Probar
+## Probar y descargar
 
 - **Aplicación web:** [abrir LuzCam](https://hobbieless.com/luzcam/app/)
 - **Windows:** [Microsoft Store](https://apps.microsoft.com/detail/9NWDHHBSV5K9)
+- **macOS (preview, Apple Silicon):** [página de descarga](https://github.com/hobbieless/luzcam/releases/tag/macos-apple-silicon-0.12.5-preview)
+  - macOS 12 o posterior: [DMG](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS12plus-arm64.dmg) · [ZIP portable](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS12plus-arm64.zip)
+  - macOS 13 o posterior: [DMG](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS13plus-arm64.dmg) · [ZIP portable](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS13plus-arm64.zip)
+  - [Notas de instalación](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/RELEASE-NOTES-MAC.md) · [sumas SHA-256](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/SHA256-Mac.txt)
 - **Información del proyecto:** [hobbieless.com/luzcam](https://hobbieless.com/luzcam/)
-- **macOS:** todavía no hay una descarga pública.
+
+Los paquetes de macOS son para Apple Silicon (ARM64), están firmados localmente y no están notarizados. La primera apertura puede requerir confirmación de macOS.
 
 La simulación es didáctica: las mediciones ópticas y algunos efectos de imagen son aproximaciones.
 
@@ -31,7 +36,12 @@ LuzCam is a free educational project by Hobbieless, created by César González.
 
 - **Web app:** [open LuzCam](https://hobbieless.com/luzcam/app/)
 - **Windows:** [Microsoft Store](https://apps.microsoft.com/detail/9NWDHHBSV5K9)
+- **macOS (preview, Apple Silicon):** [download page](https://github.com/hobbieless/luzcam/releases/tag/macos-apple-silicon-0.12.5-preview)
+  - macOS 12 or later: [DMG](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS12plus-arm64.dmg) · [portable ZIP](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS12plus-arm64.zip)
+  - macOS 13 or later: [DMG](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS13plus-arm64.dmg) · [portable ZIP](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/LuzCam-0.12.5-preview-macOS13plus-arm64.zip)
+  - [Installation notes](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/RELEASE-NOTES-MAC.md) · [SHA-256 checksums](https://github.com/hobbieless/luzcam/releases/download/macos-apple-silicon-0.12.5-preview/SHA256-Mac.txt)
 - **Project information:** [hobbieless.com/luzcam](https://hobbieless.com/luzcam/)
-- **macOS:** no public download is available yet.
+
+The macOS packages are for Apple Silicon (ARM64), locally signed and not notarized. macOS may ask you to confirm the first launch.
 
 The simulation is educational; optical measurements and some image effects are approximations. The original code is licensed under **GNU GPL v3.0**. Artwork, fonts and dependencies retain their own terms and credits. CameraSim and Canon Outside of Auto were consulted only as educational inspiration; LuzCam is independently implemented and is not affiliated with or endorsed by them.
