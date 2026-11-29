@@ -10,10 +10,12 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--resources-only',action='store_true',help='Resume resource copying for an already built executable.')
 parser.add_argument('--output',type=Path,help='Write a separate package without replacing a running version.')
 parser.add_argument('--reuse-runtime',action='store_true',help='Package the runtime just built on this system without rebuilding it.')
+parser.add_argument('--security-candidate',action='store_true',help='Isolated Qt security candidate; not a public release approval.')
 parser.add_argument('--macos-12-compatibility',action='store_true',help='Use the pinned Mac runtime profile compatible with macOS 12+; same app source, distinct runtime.')
 args=parser.parse_args()
+if args.security_candidate and args.macos_12_compatibility:parser.error('Choose only one candidate profile')
 if args.macos_12_compatibility and sys.platform!='darwin':parser.error('--macos-12-compatibility is available only on macOS')
-profile=root/'CrossPlatform'/('requirements-macos12.txt' if args.macos_12_compatibility else 'requirements.txt')
+profile=root/'CrossPlatform'/('requirements-macos12.txt' if args.macos_12_compatibility else 'requirements-security-candidate.txt' if args.security_candidate else 'requirements.txt')
 for line in profile.read_text().splitlines():
  if '==' in line and not line.startswith('#'):
   name,wanted=line.split('==');installed=version(name)
@@ -26,6 +28,7 @@ def source_fingerprints():
  sources += [root/'Tools/recopilar-licencias.py']+sorted((root/'docs/legal/licencias-base').glob('*'))
  sources += sorted(p for p in (root/('docs/legal/qt-native-notices-'+dependency_versions['PySide6'])).rglob('*') if p.is_file())
  sources += sorted(p for p in (root/'docs/legal/native-supplement').rglob('*') if p.is_file())
+ if args.security_candidate:sources += [root/'CrossPlatform/requirements-security-candidate.txt']
  sources += sorted((root/'CrossPlatform/hooks').glob('*.py'))
  sources += [root/'CrossPlatform/windows-app.manifest']
  sources += sorted(p for p in (root/'CrossPlatform/luzcam').rglob('*') if p.is_file() and p.suffix in ('.py','.json','.ttf','.txt','.png','.ico','.icns'))
@@ -52,7 +55,7 @@ if not args.resources_only and not args.reuse_runtime:
   entries=','.join('StringStruct('+repr(k)+','+repr(v)+')' for k,v in fields.items())
   version_file.write_text('VSVersionInfo(ffi=FixedFileInfo(filevers='+repr(version)+',prodvers='+repr(version)+',mask=0x3f,flags=0,OS=0x40004,fileType=1,subtype=0,date=(0,0)),kids=[StringFileInfo([StringTable("040904B0",['+entries+'])]),VarFileInfo([VarStruct("Translation",[1033,1200])])])',encoding='utf8')
   version_args=['--version-file',str(version_file),'--manifest',str(root/'CrossPlatform/windows-app.manifest')]
- subprocess.run([sys.executable,'-m','PyInstaller','--clean','--noconfirm','--windowed','--onedir','--name','LuzCam',
+ build_args=[sys.executable,'-m','PyInstaller','--clean','--noconfirm','--windowed','--onedir','--name','LuzCam',
  '--distpath',str(runtime),'--workpath',str(root/'build'/'pyinstaller'),
  '--specpath',str(root/'build'),
  '--additional-hooks-dir',str(root/'CrossPlatform/hooks'),
@@ -66,7 +69,23 @@ if not args.resources_only and not args.reuse_runtime:
  '--add-data',str(root/'CrossPlatform'/'luzcam'/'release-info.json')+':luzcam',
  *version_args,
  '--add-data',str(root/'CrossPlatform'/'luzcam'/'fonts')+':luzcam/fonts',
- str(root/'CrossPlatform'/'main.py')],check=True,cwd=root,env=build_env)
+ str(root/'CrossPlatform'/'main.py')]
+ if args.macos_12_compatibility:
+  # Qt 6.8's hook helper can abort while probing CPU features on newer macOS.
+  # Explicitly collect the runtime plugins used by this app so the Cocoa
+  # platform plugin is present even when the helper cannot enumerate them.
+  plugin_root=Path(sys.prefix)/'lib'/'python3.12'/'site-packages'/'PySide6'/'Qt'/'plugins'
+  for folder,names in {
+   'platforms':('libqcocoa.dylib','libqminimal.dylib','libqoffscreen.dylib'),
+   'imageformats':('libqico.dylib','libqjpeg.dylib'),
+   'multimedia':('libdarwinmediaplugin.dylib','libffmpegmediaplugin.dylib'),
+   'styles':('libqmacstyle.dylib',),
+   'tls':('libqsecuretransportbackend.dylib',),
+  }.items():
+   for name in names:
+    plugin=plugin_root/folder/name
+    if plugin.is_file():build_args += ['--add-binary',str(plugin)+':PySide6/Qt/plugins/'+folder]
+ subprocess.run(build_args,check=True,cwd=root,env=build_env)
  if source_fingerprints()!=build_sources:
   raise SystemExit('Sources changed during compilation: rebuild before packaging.')
  origin_file.write_text(json.dumps({'sources':build_sources,'system':platform.system(),'python':platform.python_version(),'dependencies':dependency_versions,'profile':profile.name},indent=2),encoding='utf8')
@@ -122,4 +141,3 @@ if sys.platform=='darwin':
  print(f'Build local preparado en {out}. Firma ad hoc local; sin notarizar ni validar otros sistemas.')
 else:
  print(f'Build local preparado en {out}. No firmado ni validado en otros sistemas.')
-
